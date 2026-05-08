@@ -17,15 +17,17 @@ from Ansys.Mechanical.DataModel.Enums import (
 # ---- inputs ----
 # probe_points: { label: ([x, y, z], normal_axis) } where normal_axis is "X", "Y" or "Z"
 probe_points = {
-    "probe1": ([-457.788155, -2360.000000, 170.719475], "Y"),
-    "probe2": ([-3656.436323, 1958.668095, 168.025849], "X"),
-    "probe3": ([4280.633942, -1538.691212, 152.905367], "X"),
-    "probe4": ([-3412.000000, -1537.398501, 420.905525], "X"),
-    "probe5": ([-3600.460847, -2400.171650, 267.924280], "Y"),
-    "probe6": ([-822.002402, 2350.039602, 216.032818], "Y"),
+    "M24_stud": ([4228.000000, -702.000000, 225.000000], "X"),
+    "M30_pushrod": ([-457.788155, -2360.000000, 170.719475], "Y"),
+    "M30_frame": ([-3656.436323, 1958.668095, 168.025849], "X"),
+    "M30_sideclamp": ([4279.527711, -1539.103466, 167.712849], "X"),
+    "M30_clamp": ([-3412.000000, 1562.601499, 429.094475], "X"),
+    "M42_clamp": ([-3600.460847, -2400.171650, 267.924280], "Y"),
+    "M30_adapter": ([-554.125377, 2299.842116, 172.696604], "Y"),
 }
+
 length_unit = "mm"
-analysis_index = 0         # which analysis to add the stress result to (0-based)
+analysis_index = 1         # which analysis to add the stress result to (0-based)
 # ----------------
 
 prefix = "ProbeStress"

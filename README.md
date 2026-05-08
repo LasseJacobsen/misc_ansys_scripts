@@ -8,19 +8,24 @@ Tested on ANSYS Mechanical 2022 R2.
 
 ## Scripts
 
+All probe scripts share the same input format — a `probe_points` dict
+mapping a label to `([x, y, z], normal_axis)` — and create per-probe a
+coordinate system (Z aligned with the chosen global axis) plus a
+construction surface on that CSYS. They differ only in which results
+they attach. Generated objects are auto-numbered so repeated runs don't
+collide.
+
 ### `probe_surface_stress.py`
-From a probe coordinate and a global-axis surface normal, builds:
+Adds an Equivalent (von Mises) Stress result scoped to the surface (body
+filter left empty for manual selection).
 
-1. A coordinate system at the probe point with its Z-axis along the chosen
-   global axis (X / Y / Z).
-2. A construction surface on that CSYS.
-3. An Equivalent (von Mises) Stress result scoped to the surface (body
-   filter left empty for manual selection).
+### `probe_surface_principal.py`
+Adds two results scoped to the surface:
 
-Edit the `# ---- inputs ----` block at the top of the file (origin, normal
-axis, length unit, analysis index) and run. Generated objects are
-auto-numbered (`CS_ProbeStress_NN_nA`, `Surface_…`, `Stress_…`) so repeated
-runs don't collide.
+1. **Pretension** — Maximum Principal Stress at the second-to-last
+   timestep.
+2. **UDR** — User Defined Result at the last timestep, expression
+   defaults to `abs(S1_LC1+S1_LC2)/2` (edit `udr_expression`).
 
 ## Usage
 
